@@ -1,0 +1,26 @@
+/**:
+  ros__parameters:
+    # ── Detection Node ──────────────────────────────────────────────────
+    # Aerial-optimised defaults — tuned for drone/4K footage
+    model_path: "yolov8s.pt"        # yolov8s balances speed/accuracy; use visdrone.pt for best aerial results
+    confidence_threshold: 0.3       # Lower threshold catches more small/distant objects (0.25–0.4 range)
+    iou_threshold: 0.45             # NMS IoU threshold
+    device: "cpu"                   # "cpu" or "cuda" or "0"
+    imgsz: 1280                     # Higher resolution retains detail from 4K sources (vs 640)
+    target_classes: [-1]            # [-1] = all classes; e.g. [0, 2, 7] = person, car, truck (COCO IDs)
+    publish_debug_image: true       # Publish /drone/detections/image for debugging
+    image_topic: "/drone/camera/image_raw"
+
+    # ── Tracking Node ────────────────────────────────────────────────────
+    iou_threshold: 0.3              # Min IoU for detection-track association
+    max_misses: 5                   # Frames before track is deleted
+    min_hits_to_confirm: 2          # Min hits before reporting a track
+    class_aware_matching: true      # Only match detections to same-class tracks
+
+    # ── Visualization Node ───────────────────────────────────────────────
+    show_trajectories: true
+    trajectory_max_len: 30          # Max historical centroid positions to draw
+    show_confidence: true
+    show_track_id: true
+    font_scale: 0.55
+    line_thickness: 2
