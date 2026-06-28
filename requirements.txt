@@ -1,0 +1,15 @@
+# Core vision
+ultralytics>=8.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Tracking (scipy for Hungarian algorithm)
+scipy>=1.10.0
+
+# Tiled inference for small-object detection in aerial footage
+# Enables --sahi flag in standalone_demo.py
+sahi>=0.11.0
+
+# ROS2 Python bridge (installed via rosdep in ROS2 environment)
+# rclpy  -- provided by ROS2 installation
+# cv_bridge -- provided by ROS2 installation
